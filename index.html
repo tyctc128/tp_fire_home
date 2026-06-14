@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我家消防安全體檢｜臺北市</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>🏠 我家消防安全體檢</h1>
+  <p class="subtitle">輸入臺北市住址，一頁看懂：最近消防分隊・狹小巷道紅黃區・搶救困難地區・周邊風險場所</p>
+  <div class="search-row">
+    <input id="addr-input" type="text" list="addr-suggest" placeholder="例：臺北市大安區和平東路2段365號" autocomplete="off">
+    <datalist id="addr-suggest"></datalist>
+    <button id="btn-check">開始體檢</button>
+  </div>
+  <div class="examples">
+    試試看：
+    <button class="chip" data-addr="臺北市文山區萬美街一段50號">文山區萬美街一段50號</button>
+    <button class="chip" data-addr="臺北市萬華區廣州街211號">萬華區廣州街211號</button>
+    <button class="chip" data-addr="臺北市中正區齊東街82巷4號">中正區齊東街82巷4號</button>
+  </div>
+  <p id="status" class="status"></p>
+</header>
+
+<main id="result" class="hidden">
+  <section class="verdict-card" id="verdict"></section>
+
+  <section class="grid">
+    <div class="map-col">
+      <div id="map"></div>
+      <p class="map-hint">🏠 你家位置｜虛線圓圈 = 500 公尺生活圈｜點擊標記看詳情</p>
+    </div>
+    <div class="cards-col" id="cards"></div>
+  </section>
+
+  <section class="info-card">
+    <h2>🔔 安心提醒</h2>
+    <ul>
+      <li>本工具為開放資料示範應用，結果僅供參考，實際消防安全條件請洽臺北市政府消防局。</li>
+      <li>臺北市符合條件之住宅可申請<b>免費安裝住宅用火災警報器</b>，可洽轄區消防分隊。</li>
+      <li>狹小巷道（紅黃區）消防車進入不易，平時請勿占用巷道停車、堆放雜物。</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>體驗生成式 AI 開發應用程式・跨 5 個資料集示範｜資料：臺北市政府消防局（data.taipei）｜定位：OpenStreetMap Nominatim｜地圖：Leaflet</p>
+</footer>
+
+<script src="data/stations.js"></script>
+<script src="data/difficult.js"></script>
+<script src="data/alleys.js"></script>
+<script src="data/alleys_geo.js"></script>
+<script src="data/noncompliant.js"></script>
+<script src="data/lpg.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

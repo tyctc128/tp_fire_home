@@ -1,0 +1,145 @@
+/* 我家消防安全體檢 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #c0392b;
+  --ok: #27ae60;
+  --warn: #e67e22;
+  --danger: #c0392b;
+  --bg: #f4f5f7;
+  --card: #fff;
+  --text: #2c3e50;
+  --muted: #7f8c8d;
+  --border: #e3e6ea;
+}
+
+body {
+  font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  background: var(--bg); color: var(--text);
+}
+
+header {
+  background: linear-gradient(135deg, #7f1d12, #c0392b 55%, #e67e22);
+  color: #fff; text-align: center; padding: 42px 20px 34px;
+}
+header h1 { font-size: 1.9rem; letter-spacing: 2px; }
+.subtitle { margin-top: 10px; font-size: .9rem; opacity: .9; }
+
+.search-row {
+  margin: 22px auto 0; display: flex; gap: 10px; max-width: 560px;
+}
+#addr-input {
+  flex: 1; font-size: 1.02rem; padding: 13px 16px;
+  border: none; border-radius: 12px; outline: none;
+}
+#btn-check {
+  font-size: 1.02rem; padding: 13px 26px; border: none; border-radius: 12px;
+  background: #20242b; color: #fff; cursor: pointer; font-weight: 700; white-space: nowrap;
+}
+#btn-check:hover { background: #000; }
+#btn-check:disabled { opacity: .6; cursor: wait; }
+
+.examples { margin-top: 14px; font-size: .82rem; opacity: .92; }
+.chip {
+  background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.4);
+  border-radius: 999px; padding: 5px 13px; margin: 3px; cursor: pointer; font-size: .8rem;
+}
+.chip:hover { background: rgba(255,255,255,.32); }
+
+.status { margin-top: 14px; font-size: .88rem; min-height: 1.3em; }
+.status.err { color: #ffd4cc; font-weight: 700; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 26px 20px; }
+.hidden { display: none; }
+
+/* 總評 */
+.verdict-card {
+  border-radius: 14px; padding: 20px 26px; margin-bottom: 20px;
+  color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.12);
+}
+.verdict-card.ok { background: linear-gradient(120deg, #1e8449, #27ae60); }
+.verdict-card.warn { background: linear-gradient(120deg, #ca6f1e, #e67e22); }
+.verdict-card.danger { background: linear-gradient(120deg, #922b21, #c0392b); }
+.verdict-card h2 { font-size: 1.3rem; margin-bottom: 6px; }
+.verdict-card .addr { font-size: .86rem; opacity: .9; }
+.verdict-card ul { margin-top: 10px; padding-left: 20px; font-size: .92rem; line-height: 1.9; }
+
+/* 主區塊 */
+.grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+#map { height: 560px; border-radius: 14px; box-shadow: 0 1px 6px rgba(0,0,0,.12); }
+.map-hint { font-size: .78rem; color: var(--muted); margin-top: 8px; }
+
+.cards-col { display: flex; flex-direction: column; gap: 14px; }
+.check-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,.05);
+}
+.check-card h3 { font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+.check-card .light {
+  width: 13px; height: 13px; border-radius: 50%; display: inline-block; flex: none;
+}
+.light.ok { background: var(--ok); }
+.light.warn { background: var(--warn); }
+.light.danger { background: var(--danger); }
+.check-card .summary { font-size: .9rem; margin-top: 6px; color: var(--text); }
+.check-card ul { margin-top: 8px; padding-left: 4px; list-style: none; }
+.check-card li {
+  font-size: .84rem; padding: 7px 10px; border-radius: 8px; background: #f7f8fa;
+  margin-bottom: 5px; line-height: 1.5;
+}
+.check-card li b { color: var(--primary); }
+.dist { color: var(--muted); font-size: .78rem; margin-left: 6px; white-space: nowrap; }
+.tag {
+  display: inline-block; font-size: .7rem; color: #fff; border-radius: 999px;
+  padding: 1px 8px; margin-right: 5px; vertical-align: 1px;
+}
+.prec-hint { font-size: .74rem; color: #aab0b5; margin-top: 8px; }
+
+.info-card {
+  background: #fff8ef; border: 1px solid #f5d9b8; border-radius: 14px;
+  padding: 18px 22px; margin-top: 20px;
+}
+.info-card h2 { font-size: 1rem; margin-bottom: 8px; color: #ca6f1e; }
+.info-card ul { padding-left: 20px; font-size: .88rem; line-height: 2; }
+
+footer {
+  text-align: center; color: var(--muted); font-size: .76rem;
+  padding: 20px; margin-top: 16px; border-top: 1px solid var(--border);
+}
+
+/* 地圖標記 */
+.emoji-pin { font-size: 22px; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+.home-pin { font-size: 30px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+.leaflet-popup-content { font-size: .85rem; line-height: 1.6; }
+
+/* 風險圓點：白框＋陰影，高風險加脈動光圈 */
+.risk-dot {
+  display: block; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--c); border: 3px solid #fff;
+  box-shadow: 0 0 0 1.5px var(--c), 0 2px 6px rgba(0,0,0,.45);
+  position: relative;
+}
+.risk-dot.pulse::after {
+  content: ''; position: absolute; inset: -3px; border-radius: 50%;
+  border: 3px solid var(--c);
+  animation: dot-pulse 1.6s ease-out infinite;
+}
+@keyframes dot-pulse {
+  0% { transform: scale(.7); opacity: .9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* 地圖圖例 */
+.map-legend {
+  background: rgba(255,255,255,.95); border-radius: 10px;
+  padding: 9px 13px; font-size: .76rem; line-height: 1.9;
+  box-shadow: 0 1px 6px rgba(0,0,0,.25);
+}
+.map-legend i {
+  display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15);
+  margin: 0 4px 0 8px; vertical-align: -2px;
+}
+.map-legend i:first-of-type { margin-left: 0; }
